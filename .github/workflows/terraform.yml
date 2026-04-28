@@ -1,0 +1,30 @@
+name: Create Repo using Terraform
+
+on:
+  workflow_dispatch:
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Plan
+        run: |
+          terraform plan ^
+          -var="github_token=${{ secrets.GH_TOKEN }}" ^
+          -var="repo_name=my-created-repo"
+
+      - name: Terraform Apply
+        run: |
+          terraform apply -auto-approve ^
+          -var="github_token=${{ secrets.GH_TOKEN }}" ^
+          -var="repo_name=my-created-repo"
